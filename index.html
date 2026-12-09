@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>العفريت الأحمر: المخرج المكسور</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main id="game-wrap">
+    <canvas id="game" width="960" height="512" tabindex="0" aria-label="مشهد اللعبة"></canvas>
+    <div id="caption" class="caption" hidden></div>
+    <header id="hud">
+      <span id="stage-label"></span>
+      <button id="btn-pause" type="button">إيقاف مؤقت</button>
+    </header>
+    <div id="touch" hidden>
+      <button type="button" data-action="left" aria-label="يسار">◀</button>
+      <button type="button" data-action="right" aria-label="يمين">▶</button>
+      <button type="button" data-action="jump" aria-label="قفز">⤒</button>
+      <button type="button" data-action="interact" aria-label="تفاعل">E</button>
+    </div>
+
+    <section id="screen-menu" class="screen">
+      <div class="card">
+        <h1>العفريت الأحمر</h1>
+        <p class="sub">المخرج المكسور</p>
+        <button id="btn-start" type="button">ابدأ</button>
+        <button id="btn-continue" type="button" hidden>متابعة</button>
+        <p class="help">الحركة: ← → أو A D · القفز: مسافة أو ↑ أو W · التفاعل: E أو Enter · إيقاف: Esc · إعادة المرحلة: R</p>
+      </div>
+    </section>
+
+    <section id="screen-pause" class="screen" hidden>
+      <div class="card">
+        <h2>متوقف مؤقتاً</h2>
+        <button id="btn-resume" type="button">متابعة</button>
+        <button id="btn-restart-stage" type="button">أعد المرحلة</button>
+        <button id="btn-to-menu" type="button">القائمة الرئيسية</button>
+      </div>
+    </section>
+
+    <section id="screen-end" class="screen" hidden>
+      <div class="card">
+        <h2>انفتح المخرج</h2>
+        <p>اجتزت المراحل العشر. الخاتمة السينمائية الكاملة ما زالت قيد التطوير.</p>
+        <button id="btn-restart-all" type="button">العب من جديد</button>
+      </div>
+    </section>
+
+    <div id="puzzle" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="puzzle-title">
+      <div class="card">
+        <h2 id="puzzle-title"></h2>
+        <p id="puzzle-prompt"></p>
+        <div id="puzzle-body"></div>
+        <div id="puzzle-timer" hidden><div class="fill"></div></div>
+        <p id="puzzle-feedback" aria-live="polite"></p>
+        <div class="row">
+          <button id="puzzle-hint" type="button" hidden>تلميح</button>
+          <button id="puzzle-close" type="button">إغلاق</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/audio.js"></script>
+  <script src="js/puzzles.js"></script>
+  <script src="js/stages.js"></script>
+  <script src="js/physics.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
